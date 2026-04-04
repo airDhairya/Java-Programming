@@ -5,35 +5,41 @@ import Hotel.Core.Hotel;
 
 import java.util.Scanner;
 
+
+
 public class HotelApp {
     public static void main(String[] args) {
-        implementFunctions();
+        manageRoom();
     }
 
-    private static void implementFunctions(){
-        Scanner sc = new Scanner(System.in);
+    private static void manageRoom(){
         Hotel hotel = new Hotel();
+        GuestDetails guestDetails = new GuestDetails();
+        bookingDetails(guestDetails, hotel);
+        GuestBill guestBill = new GuestBill(hotel,guestDetails);
+
+
+        guestBill.generateBill();
+        guestBill.printBill();
+    }
+
+    private static void bookingDetails(GuestDetails guestDetails, Hotel hotel) {
+        Scanner sc = new Scanner(System.in);
 
         System.out.print("Enter the name of the hotel : ");
         hotel.hotelName = sc.nextLine();
 
         System.out.print("Enter the name of the guest : ");
-        String guestName = sc.nextLine();
+       guestDetails.guestName = sc.nextLine();
 
         System.out.print("Enter the per night cost of the room : ");
-        double roomCharge = sc.nextDouble();
+        guestDetails.roomCharges = sc.nextDouble();
 
         System.out.print("Enter the food charge : ");
-        double foodCharge = sc.nextDouble();
+        guestDetails.foodCharges = sc.nextDouble();
 
         System.out.print("Enter the service charge : ");
-        double serviceCharge = sc.nextDouble();
+        guestDetails.serviceCharges = sc.nextDouble();
         System.out.println("");
-
-        GuestBill guestBill = new GuestBill(guestName,roomCharge,foodCharge,serviceCharge);
-
-        System.out.println("Hotel name : " + hotel.hotelName);
-        System.out.println("Guest name : " + guestName);
-        guestBill.generateFinalBill();
     }
 }

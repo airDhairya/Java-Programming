@@ -15,5 +15,5 @@ abstract public class Bill{
     public double calculateBill(){
         return roomCharge + foodCharge + serviceCharge;
     }
-    abstract void generateFinalBill();
+    abstract void generateBill();
 }
